@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f4">
+  <meta name="description" content="The graphic design portfolio of German Alvarado, featuring branding, identity, and editorial design.">
+  <title>German Alvarado — Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inder&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <nav class="hero-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <h1 class="hero-name" id="hero-title">German Alvarado</h1>
+
+      <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Featured projects">
+        <div class="carousel-track" id="carousel-track">
+          <a class="project-card project-card--karate" href="karate-cowboys.html" data-project="karate" aria-label="View Karate Cowboys, logo design" draggable="false">
+            <img src="Design/Karate_cowboys_productcard%231.png" alt="Karate Cowboys logo on a dark olive card" width="455" height="572" fetchpriority="high">
+          </a>
+          <a class="project-card project-card--ziza" href="ziza.html" data-project="ziza" aria-label="View Ziza Hot Sauce, branding identity" draggable="false">
+            <img src="Design/Ziza_productcard%231.png" alt="Ziza Hot Sauce identity card with colorful pepper illustrations" width="394" height="474" fetchpriority="high">
+          </a>
+          <a class="project-card project-card--cities" href="europe-cities.html" data-project="cities" aria-label="View Europe’s Cities Book, editorial layout" draggable="false">
+            <img src="Design/Europes_cities_productcard%231.png" alt="Europe’s Cities Book cover and two editorial photographs" width="454" height="490" fetchpriority="high">
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-project" aria-live="polite" aria-atomic="true">
+        <p class="hero-project__discipline" id="active-discipline">Branding Identity</p>
+        <p>Project name: <span id="active-project">Ziza Hot Sauce</span></p>
+        <p>2026</p>
+      </div>
+
+      <div class="carousel-controls" aria-label="Carousel controls">
+        <button class="carousel-button" type="button" id="previous-project" aria-label="Previous featured project">
+          <span aria-hidden="true">←</span>
+        </button>
+        <span class="carousel-count" id="carousel-count" aria-hidden="true">02 / 03</span>
+        <button class="carousel-button" type="button" id="next-project" aria-label="Next featured project">
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <a class="scroll-cue" href="#contact">Scroll to contact <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow">Have a project in mind?</p>
+      <h2 id="contact-title">Contact</h2>
+      <a class="contact-email" href="mailto:germanjr.alvarado@gmail.com"><span>Email:</span> germanjr.alvarado@gmail.com <span aria-hidden="true">↗</span></a>
+      <div class="contact-socials">
+        <span>Socials:</span>
+        <span>german236_</span>
+        <span>BigGermDesigns</span>
+      </div>
+      <a class="back-to-top" href="#home">Back to top ↑</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="#home">German Alvarado</a>
+    <a href="about.html">About</a>
+    <span>Graphic Designer · Portfolio 2026</span>
+    <a href="mailto:germanjr.alvarado@gmail.com">Let’s talk ↗</a>
+  </footer>
+</body>
+</html>
