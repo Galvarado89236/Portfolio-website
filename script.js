@@ -3,8 +3,6 @@ document.documentElement.classList.add("has-js");
 const hero = document.querySelector(".hero");
 const carousel = document.querySelector(".carousel");
 const cards = Array.from(document.querySelectorAll(".project-card"));
-const previousButton = document.querySelector("#previous-project");
-const nextButton = document.querySelector("#next-project");
 const activeDiscipline = document.querySelector("#active-discipline");
 const activeProject = document.querySelector("#active-project");
 const carouselTrack = document.querySelector(".carousel-track");
@@ -21,7 +19,7 @@ let pointerStartX = null;
 let suppressClick = false;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function setActiveProject(index) {
+function setActiveProject(index, moveTrack = true) {
   activeIndex = (index + projects.length) % projects.length;
   const project = projects[activeIndex];
 
@@ -37,14 +35,22 @@ function setActiveProject(index) {
     else card.removeAttribute("aria-current");
   });
 
-  // Move the fixed-order card row as the selected project changes.
-  const shift = (1 - activeIndex) * Math.min(72, window.innerWidth * 0.07);
-  carouselTrack.style.setProperty("--track-shift", `${shift}px`);
+  if (moveTrack) {
+    // Move the fixed-order card row as the selected project changes.
+    const shift = (1 - activeIndex) * Math.min(72, window.innerWidth * 0.07);
+    carouselTrack.style.setProperty("--track-shift", `${shift}px`);
+  }
 }
 
 if (hero && carousel) {
-  previousButton.addEventListener("click", () => setActiveProject(activeIndex - 1));
-  nextButton.addEventListener("click", () => setActiveProject(activeIndex + 1));
+  cards.forEach((card) => {
+    const selectCard = () => {
+      const projectIndex = projects.findIndex((project) => project.key === card.dataset.project);
+      if (projectIndex !== -1) setActiveProject(projectIndex, false);
+    };
+    card.addEventListener("pointerenter", selectCard);
+    card.addEventListener("focus", selectCard);
+  });
 
   carousel.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") {
@@ -81,9 +87,11 @@ if (hero && carousel) {
 
   setActiveProject(activeIndex);
 
-  if (!reduceMotion) {
+  const introSeen = sessionStorage.getItem("portfolioIntroSeen") === "true";
+  if (!reduceMotion && !introSeen) {
+    sessionStorage.setItem("portfolioIntroSeen", "true");
     hero.classList.add("is-intro");
-    window.setTimeout(() => hero.classList.remove("is-intro"), 4250);
+    window.setTimeout(() => hero.classList.remove("is-intro"), 5450);
   }
 }
 
