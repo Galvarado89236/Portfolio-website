@@ -247,6 +247,7 @@ button { color: inherit; font: inherit; }
 .has-js .reveal { transition: opacity .7s ease, transform .75s var(--ease-out); }
 
 /* Ziza Hot Sauce */
+.ziza, .contact--ziza { --red: #B33127; }
 .ziza__masthead { overflow: hidden; background: var(--cream); color: var(--red); }
 .ziza__masthead .project-topline { font-size: 1rem; }
 .ziza__masthead .project-credit { font-size: 1rem; }
