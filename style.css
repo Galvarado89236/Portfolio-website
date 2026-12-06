@@ -350,7 +350,7 @@ button { color: inherit; font: inherit; }
   text-align: center;
 }
 .contact--ziza { min-height: 0; padding-bottom: 2rem; background: #F4E0C1; color: var(--red); }
-.contact--home { padding-bottom: 2rem; }
+.contact--home { --red: #D9221E; padding-bottom: 2rem; }
 .contact--karate { min-height: 0; padding-bottom: 2rem; background: var(--olive); color: var(--tan); }
 .contact--cities { min-height: 0; padding-bottom: 2rem; background: #f8f0e5; color: var(--red-deep); }
 .contact .eyebrow { margin-bottom: -.7rem; }
