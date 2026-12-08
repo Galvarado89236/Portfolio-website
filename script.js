@@ -127,7 +127,7 @@ if (hero && carousel) {
   if (!reduceMotion && !introSeen) {
     sessionStorage.setItem("portfolioIntroSeen", "true");
     hero.classList.add("is-intro");
-    window.setTimeout(() => hero.classList.remove("is-intro"), 5450);
+    window.setTimeout(() => hero.classList.remove("is-intro"), mobileCarousel.matches ? 5650 : 5450);
   }
 }
 
