@@ -16,8 +16,10 @@ const projects = [
 
 let activeIndex = 1;
 let pointerStartX = null;
+let isMobileDrag = false;
 let suppressClick = false;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobileCarousel = window.matchMedia("(max-width: 760px)");
 
 function setActiveProject(index, moveTrack = true) {
   activeIndex = (index + projects.length) % projects.length;
@@ -31,11 +33,23 @@ function setActiveProject(index, moveTrack = true) {
   cards.forEach((card) => {
     const isActive = card.dataset.project === project.key;
     card.classList.toggle("is-active", isActive);
+    if (mobileCarousel.matches) {
+      const cardIndex = projects.findIndex((item) => item.key === card.dataset.project);
+      let position = (cardIndex - activeIndex + projects.length) % projects.length;
+      if (position === 2) position = -1;
+      card.classList.toggle("is-left", position === -1);
+      card.classList.toggle("is-center", position === 0);
+      card.classList.toggle("is-right", position === 1);
+    } else {
+      card.classList.remove("is-left", "is-center", "is-right");
+    }
     if (isActive) card.setAttribute("aria-current", "true");
     else card.removeAttribute("aria-current");
   });
 
-  if (moveTrack) {
+  if (mobileCarousel.matches) {
+    carouselTrack.style.setProperty("--drag-offset", "0px");
+  } else if (moveTrack) {
     // Move the fixed-order card row as the selected project changes.
     const shift = (1 - activeIndex) * Math.min(72, window.innerWidth * 0.07);
     carouselTrack.style.setProperty("--track-shift", `${shift}px`);
@@ -45,6 +59,7 @@ function setActiveProject(index, moveTrack = true) {
 if (hero && carousel) {
   cards.forEach((card) => {
     const selectCard = () => {
+      if (isMobileDrag) return;
       const projectIndex = projects.findIndex((project) => project.key === card.dataset.project);
       if (projectIndex !== -1) setActiveProject(projectIndex, false);
     };
@@ -63,21 +78,42 @@ if (hero && carousel) {
   });
 
   carousel.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 && event.pointerType !== "touch") return;
     pointerStartX = event.clientX;
+    isMobileDrag = mobileCarousel.matches;
+    if (isMobileDrag) {
+      carousel.setPointerCapture(event.pointerId);
+      carouselTrack.classList.add("is-dragging");
+    }
+  });
+
+  carousel.addEventListener("pointermove", (event) => {
+    if (pointerStartX === null || !isMobileDrag) return;
+    carouselTrack.style.setProperty("--drag-offset", `${event.clientX - pointerStartX}px`);
   });
 
   carousel.addEventListener("pointerup", (event) => {
     if (pointerStartX === null) return;
     const distance = event.clientX - pointerStartX;
     pointerStartX = null;
-    if (Math.abs(distance) < 42) return;
+    const wasMobileDrag = isMobileDrag;
+    isMobileDrag = false;
+    if (wasMobileDrag) {
+      carouselTrack.classList.remove("is-dragging");
+      carouselTrack.style.setProperty("--drag-offset", "0px");
+    }
+    if (Math.abs(distance) < (wasMobileDrag ? Math.min(60, carousel.clientWidth * 0.12) : 42)) return;
 
     suppressClick = true;
     setActiveProject(activeIndex + (distance < 0 ? 1 : -1));
     window.setTimeout(() => { suppressClick = false; }, 0);
   });
-  carousel.addEventListener("pointercancel", () => { pointerStartX = null; });
+  carousel.addEventListener("pointercancel", () => {
+    pointerStartX = null;
+    isMobileDrag = false;
+    carouselTrack.classList.remove("is-dragging");
+    carouselTrack.style.setProperty("--drag-offset", "0px");
+  });
   carousel.addEventListener("click", (event) => {
     if (!suppressClick) return;
     event.preventDefault();
