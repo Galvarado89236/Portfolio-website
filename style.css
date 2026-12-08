@@ -401,7 +401,7 @@ button { color: inherit; font: inherit; }
 }
 
 @media (max-width: 760px) {
-  :root { --hero-name-size: clamp(2.8rem, 11.5vw, 4.2rem); --hero-name-intro-size: clamp(2.8rem, 12.5vw, 3.8rem); }
+  :root { --hero-name-size: clamp(2.2rem, 8.5vw, 3.2rem); --hero-name-intro-size: clamp(2.3rem, 9vw, 3rem); }
   .hero { min-height: 646px; background: #fff; }
   .hero-nav { top: 1.15rem; left: .9rem; font-size: .9rem; }
   .hero-name { top: 1.1rem; max-width: calc(100% - 1.2rem); letter-spacing: -.065em; }
@@ -458,7 +458,7 @@ button { color: inherit; font: inherit; }
 }
 
 @media (max-width: 430px) {
-  :root { --hero-name-size: clamp(2.75rem, 11.5vw, 3.5rem); --hero-name-intro-size: clamp(2.8rem, 13vw, 3.5rem); }
+  :root { --hero-name-size: clamp(2.2rem, 8.5vw, 2.8rem); --hero-name-intro-size: clamp(2.2rem, 9vw, 2.8rem); }
   .hero { min-height: 646px; }
   .hero-name { top: 1.1rem; }
   .carousel { inset: 6.8rem 0 8.3rem; }
