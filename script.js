@@ -123,11 +123,13 @@ if (hero && carousel) {
 
   setActiveProject(activeIndex);
 
-  const introSeen = sessionStorage.getItem("portfolioIntroSeen") === "true";
-  if (!reduceMotion && !introSeen) {
-    sessionStorage.setItem("portfolioIntroSeen", "true");
+  if (!reduceMotion) {
+    const introDuration = mobileCarousel.matches ? 5650 : 5450;
     hero.classList.add("is-intro");
-    window.setTimeout(() => hero.classList.remove("is-intro"), mobileCarousel.matches ? 5650 : 5450);
+    document.documentElement.classList.add("home-intro-lock");
+    window.scrollTo(0, 0);
+    window.setTimeout(() => hero.classList.remove("is-intro"), introDuration);
+    window.setTimeout(() => document.documentElement.classList.remove("home-intro-lock"), introDuration + 450);
   }
 }
 
